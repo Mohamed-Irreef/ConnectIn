@@ -1,0 +1,21 @@
+# Netlify configuration for Vite + React project
+# Ensures Netlify runs the right build command and publishes the `dist` folder
+
+[build]
+  # Install dependencies and build (use npm ci for reproducible installs)
+  command = "npm ci && npm run build"
+
+  # Vite outputs to `dist` by default — publish that folder
+  publish = "dist"
+
+  # Set a Node version if you want to pin (optional)
+  # You can change this to match your environment (e.g. "18" or "20").
+  [build.environment]
+  NODE_VERSION = "18"
+
+[[redirects]]
+  # SPA fallback so client-side routing works on refresh
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = true

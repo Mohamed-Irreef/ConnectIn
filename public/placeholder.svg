@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#0A66C2"/>
+      <stop offset="1" stop-color="#0073b1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)" />
+  <g fill="#fff" font-family="Source Sans Pro, Arial, sans-serif">
+    <text x="60" y="220" font-size="48" font-weight="700">ConnectIn</text>
+    <text x="60" y="290" font-size="28">Mohamed Irreef — Professional Connection Hub</text>
+    <rect x="60" y="340" width="360" height="3" fill="#fff" opacity="0.25" />
+    <text x="60" y="420" font-size="18" opacity="0.95">View resume • Projects • Contact</text>
+  </g>
+</svg>

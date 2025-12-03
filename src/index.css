@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ConnectIn Design System - LinkedIn-inspired */
+
+@layer base {
+  :root {
+    /* LinkedIn Blue - Official Brand Colors (use H S% L%) */
+    /* Primary hex: #0A66C2 -> approx hsl(210 90% 40%) */
+    --linkedin-blue: 210 90% 40%;
+    --linkedin-blue-hover: 210 92% 35%;
+    --linkedin-blue-light: 210 90% 96%;
+
+    /* Optional UI shades (provided by user) */
+    --linkedin-0077B5: 203 100% 36%; /* #0077B5 */
+    --linkedin-005E93: 203 100% 29%; /* #005E93 */
+    --linkedin-accent-1: 197 86% 90%; /* #CFEDFB */
+    --linkedin-accent-2: 197 80% 74%; /* #9BDAF3 */
+    --linkedin-accent-3: 197 71% 60%; /* #68C7EC */
+    --linkedin-accent-4: 203 68% 52%; /* #34B3E4 */
+    --linkedin-accent-5: 197 100% 43%; /* #00A0DC */
+    
+    /* Light Theme - LinkedIn Style */
+    --background: 0 0% 100%;
+    --background-card: 0 0% 100%;
+    --foreground: 0 0% 6%; /* near black for high contrast */
+    --foreground-muted: 0 0% 45%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    --primary: 210 90% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 12% 95%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 40 12% 90%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 201 100% 96%;
+    --accent-foreground: 201 100% 35%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 201 100% 35%;
+
+    --radius: 0.5rem;
+
+    /* Chat bubble colors */
+    --chat-user: 210 89% 40%;
+    --chat-bot: 0 0% 95%;
+
+    /* Sidebar (not used but keeping for compatibility) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Theme - LinkedIn Dark UI */
+    --background: 200 14% 13%;
+    --background-card: 200 14% 17%;
+    --foreground: 0 0% 100%;
+    --foreground-muted: 0 0% 70%;
+
+    --card: 200 14% 17%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 200 14% 17%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 201 100% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 14% 22%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 200 14% 22%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 200 14% 25%;
+    --accent-foreground: 201 100% 35%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 14% 25%;
+    --input: 200 14% 25%;
+    --ring: 201 100% 35%;
+
+    /* Chat bubble colors dark */
+    --chat-user: 201 100% 35%;
+    --chat-bot: 200 14% 25%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  /* LinkedIn-style animations */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out forwards;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  }
+
+  /* Splash screen animations */
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes bounceIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+    70% {
+      transform: scale(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 20px 8px hsl(var(--primary) / 0.2);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0) translateX(0);
+      opacity: 0.3;
+    }
+    50% {
+      transform: translateY(-20px) translateX(10px);
+      opacity: 0.6;
+    }
+  }
+
+  /* LinkedIn card shadow */
+  .shadow-linkedin {
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 4px 6px rgba(0,0,0,0.04);
+  }
+
+  .shadow-linkedin-hover {
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 8px 16px rgba(0,0,0,0.1);
+  }
+
+  /* Smooth theme transition */
+  .theme-transition {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+}
