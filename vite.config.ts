@@ -4,6 +4,8 @@ import path from "path";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  // Ensure asset URLs are rooted at the site root — helpful for some deploy setups
+  base: "/",
   server: {
     host: "::",
     port: 8080,
